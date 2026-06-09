@@ -6,7 +6,8 @@ while True:
     print("2. View Expenses")
     print("3. Show Total")
     print("4. Category Summary")
-    print("5. Exit")
+    print("5. Delete summary")
+    print("6. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -44,9 +45,24 @@ while True:
         for category, total in summary.items():
             print(f"{category}: ₹{total}")
 
-    elif choice == "5":
-        print("Exiting...")
-        break 
+        print()
 
+    elif choice == "5":
+        if len(expenses) == 0:
+            print("No expenses to delete!")
+        else:
+            print("\nExpenses:")
+            for i, expense in enumerate(expenses, start=1):
+                print(f"{i}. {expense['category']} - ₹{expense['amount']}")
+
+            delete_num = int(input("\nEnter expense number to delete: "))
+            if 1 <= delete_num <= len(expenses):
+                removed = expenses.pop(delete_num - 1)
+                print(f"Deleted: {removed['category']} - ₹{removed['amount']}")
+            else:
+                print("Invalid expense number!")
+    elif choice == "6":
+        print("Exiting Expense Tracker. Goodbye!")
+        break
     else:
         print("Invalid choice")
